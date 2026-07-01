@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Roofs Ltd — Flat & Pitched Roofing, Anstey, Leicester</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root{
+  --ink:#12151A;
+  --ink-2:#1B2028;
+  --slate:#2E3A44;
+  --steel:#7C8792;
+  --mist:#EFEDE4;
+  --mist-2:#E4E1D4;
+  --flame:#FF6B35;
+  --flame-dim:#C94E22;
+  --lead:#9AA08D;
+  --line:rgba(18,21,26,0.12);
+  --line-dark:rgba(239,237,228,0.14);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--mist);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001s !important; animation-iteration-count:1 !important; transition-duration:0.001s !important; scroll-behavior:auto !important;}
+}
+
+.wrap{max-width:1160px; margin:0 auto; padding:0 32px;}
+
+h1,h2,h3{
+  font-family:'Big Shoulders Display',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:0.01em;
+  line-height:0.95;
+  font-weight:700;
+}
+
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--flame);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:"";
+  width:22px;
+  height:1px;
+  background:var(--flame);
+  display:inline-block;
+}
+
+a{color:inherit;}
+
+button, .btn{
+  font-family:'Inter',sans-serif;
+  font-weight:600;
+  font-size:15px;
+  cursor:pointer;
+  border:none;
+  border-radius:2px;
+}
+
+.btn-primary{
+  background:var(--flame);
+  color:var(--ink);
+  padding:16px 30px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  transition:background 0.2s ease, transform 0.15s ease;
+}
+.btn-primary:hover{background:#ff7d4d; transform:translateY(-1px);}
+.btn-primary:active{transform:translateY(0);}
+
+.btn-ghost{
+  background:transparent;
+  color:var(--mist);
+  border:1px solid var(--line-dark);
+  padding:15px 28px;
+  transition:border-color 0.2s ease, background 0.2s ease;
+}
+.btn-ghost:hover{border-color:var(--mist); background:rgba(239,237,228,0.05);}
+
+.btn-ghost.on-light{
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.btn-ghost.on-light:hover{border-color:var(--ink); background:rgba(18,21,26,0.04);}
+
+/* NAV */
+header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(18,21,26,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line-dark);
+}
+nav{
+  max-width:1160px; margin:0 auto; padding:0 32px;
+  display:flex; align-items:center; justify-content:space-between;
+  height:76px;
+}
+.logo{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-size:22px;
+  color:var(--mist);
+  text-transform:uppercase;
+  letter-spacing:0.02em;
+  display:flex; align-items:baseline; gap:8px;
+}
+.logo span{color:var(--flame); font-size:22px;}
+.nav-links{display:flex; align-items:center; gap:32px;}
+.nav-links a{
+  color:var(--steel);
+  font-size:14px;
+  text-decoration:none;
+  transition:color 0.2s ease;
+}
+.nav-links a:hover{color:var(--mist);}
+.nav-cta{display:flex; align-items:center; gap:16px;}
+.nav-phone{
+  color:var(--mist);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:14px;
+  text-decoration:none;
+  display:flex; align-items:center; gap:8px;
+}
+
+/* HERO */
+.hero{
+  background:var(--ink);
+  color:var(--mist);
+  position:relative;
+  overflow:hidden;
+  padding-top:88px;
+}
+.hero-inner{
+  max-width:1160px; margin:0 auto; padding:0 32px;
+  display:grid;
+  grid-template-columns:1.15fr 0.85fr;
+  gap:40px;
+  align-items:center;
+  min-height:520px;
+}
+.hero h1{
+  font-size:clamp(44px, 6vw, 76px);
+  color:var(--mist);
+  margin:20px 0 24px;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--flame);
+}
+.hero p.lede{
+  font-size:17px;
+  color:var(--steel);
+  max-width:460px;
+  margin-bottom:36px;
+}
+.hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:44px;}
+
+.trust-strip{
+  display:flex; align-items:center; gap:22px; flex-wrap:wrap;
+  font-size:13px; color:var(--steel);
+  border-top:1px solid var(--line-dark);
+  padding-top:20px;
+}
+.stars{color:var(--flame); letter-spacing:2px; font-size:14px;}
+.trust-strip strong{color:var(--mist); font-weight:600;}
+.dot-sep{width:4px; height:4px; border-radius:50%; background:var(--steel); display:inline-block;}
+
+.hero-figure{position:relative; height:100%; min-height:420px;}
+
+/* skyline */
+.skyline-wrap{
+  position:absolute; left:0; right:0; bottom:0;
+  height:100%;
+}
+
+/* SERVICES */
+.services{padding:110px 0 100px; background:var(--mist);}
+.section-head{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:end;
+  margin-bottom:56px;
+}
+.section-head h2{font-size:clamp(34px,4vw,46px); margin-top:14px;}
+.section-head p{color:var(--slate); font-size:15px; max-width:420px;}
+
+.service-grid{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0,1fr));
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.service-card{
+  background:var(--mist);
+  padding:32px 26px;
+  transition:background 0.25s ease;
+}
+.service-card:hover{background:#E9E6DA;}
+.service-icon{width:34px; height:34px; margin-bottom:26px; color:var(--flame-dim);}
+.service-card h3{
+  font-size:20px;
+  text-transform:none;
+  font-family:'Inter',sans-serif;
+  font-weight:600;
+  letter-spacing:0;
+  margin-bottom:10px;
+  color:var(--ink);
+}
+.service-card p{font-size:13.5px; color:var(--slate); line-height:1.6;}
+
+/* STATS */
+.stats{
+  background:var(--slate);
+  color:var(--mist);
+  padding:52px 0;
+}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0,1fr));
+  gap:24px;
+}
+.stat-num{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:36px;
+  color:var(--flame);
+  font-weight:500;
+}
+.stat-label{font-size:12.5px; color:var(--mist); opacity:0.75; margin-top:6px; letter-spacing:0.02em;}
+
+/* PROCESS */
+.process{padding:110px 0; background:var(--mist);}
+.process-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:48px;
+  margin-top:56px;
+}
+.process-step{position:relative; padding-top:28px; border-top:1px solid var(--line);}
+.process-num{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:13px;
+  color:var(--flame-dim);
+  position:absolute;
+  top:-1px; left:0;
+  transform:translateY(-50%);
+  background:var(--mist);
+  padding-right:12px;
+}
+.process-step h3{
+  font-family:'Inter',sans-serif;
+  font-weight:600; text-transform:none; letter-spacing:0;
+  font-size:19px; margin:10px 0 12px; color:var(--ink);
+}
+.process-step p{font-size:14px; color:var(--slate);}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--ink); color:var(--mist); padding:110px 0;}
+.testimonials .section-head p{color:var(--steel);}
+.testimonials .section-head{border-bottom:1px solid var(--line-dark); padding-bottom:40px;}
+.t-grid{
+  display:grid;
+  grid-template-columns:1.3fr 1fr 1fr;
+  gap:1px;
+  background:var(--line-dark);
+  margin-top:1px;
+}
+.t-card{
+  background:var(--ink);
+  padding:34px 30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:230px;
+}
+.t-quote{font-size:16px; line-height:1.6; color:var(--mist);}
+.t-quote.lg{font-size:19px;}
+.t-meta{
+  margin-top:24px;
+  font-size:12.5px;
+  color:var(--steel);
+  font-family:'IBM Plex Mono',monospace;
+  display:flex; align-items:center; gap:8px;
+}
+.t-meta .stars{font-size:12px;}
+
+/* CONTACT */
+.contact{padding:110px 0 120px; background:var(--mist);}
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  margin-top:56px;
+}
+.contact-panel{background:var(--mist); padding:44px 40px;}
+.contact-panel + .contact-panel{background:#E9E6DA;}
+.info-row{
+  display:flex; gap:18px; align-items:flex-start;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+}
+.info-row:last-child{border-bottom:none;}
+.info-icon{width:20px; height:20px; flex-shrink:0; margin-top:2px; color:var(--flame-dim);}
+.info-row h4{font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate); margin-bottom:4px; font-family:'IBM Plex Mono',monospace; font-weight:400;}
+.info-row p, .info-row a{font-size:15.5px; color:var(--ink); text-decoration:none; font-weight:500;}
+
+.form-field{margin-bottom:18px;}
+.form-field label{display:block; font-size:12.5px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate); margin-bottom:8px;}
+.form-field input, .form-field textarea{
+  width:100%;
+  border:1px solid var(--line);
+  background:var(--mist);
+  padding:12px 14px;
+  font-family:'Inter',sans-serif;
+  font-size:14.5px;
+  border-radius:2px;
+  color:var(--ink);
+}
+.form-field textarea{resize:vertical; min-height:90px;}
+.form-field input:focus, .form-field textarea:focus{outline:2px solid var(--flame); outline-offset:1px;}
+.contact-panel.on-tint input, .contact-panel.on-tint textarea{background:#E9E6DA;}
+
+/* FOOTER */
+footer{background:var(--ink); color:var(--steel); padding:44px 0;}
+.footer-inner{
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;
+  border-top:1px solid var(--line-dark);
+  padding-top:32px;
+}
+.footer-logo{font-family:'Big Shoulders Display',sans-serif; text-transform:uppercase; color:var(--mist); font-size:17px;}
+footer .fine{font-size:12.5px; color:var(--steel);}
+
+/* Flame flicker on signature icon */
+@keyframes flicker{
+  0%,100%{opacity:1; transform:scaleY(1) translateY(0);}
+  25%{opacity:0.85; transform:scaleY(1.06) translateY(-1px);}
+  50%{opacity:0.95; transform:scaleY(0.95) translateY(0.5px);}
+  75%{opacity:0.9; transform:scaleY(1.03) translateY(-0.5px);}
+}
+.flame-glyph{animation:flicker 2.4s ease-in-out infinite; transform-origin:center bottom;}
+
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr; min-height:auto; padding-top:20px;}
+  .hero-figure{min-height:220px; order:-1;}
+  .nav-links{display:none;}
+  .section-head{grid-template-columns:1fr;}
+  .service-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-grid{grid-template-columns:repeat(2,1fr); row-gap:28px;}
+  .process-grid{grid-template-columns:1fr; gap:36px;}
+  .t-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .wrap{padding:0 20px;}
+  .hero-inner, .services, .contact, .process, .testimonials{padding-left:0; padding-right:0;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">MODERN<span>&#9670;</span>ROOFS</div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:01162879934">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        0116 287 9934
+      </a>
+      <a class="btn btn-primary" href="#contact" style="padding:11px 22px; font-size:14px;">Get a quote</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Anstey &amp; Leicester &middot; 24-hour callout</div>
+      <h1>Roofs built<br>to outlast<br>the <em>weather.</em></h1>
+      <p class="lede">Flat and pitched roofing, repairs and guttering from a Leicestershire team that turns up when they say they will &mdash; and torches the seams properly the first time.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">
+          Get a free quote
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="tel:01162879934" class="btn btn-ghost">Call 0116 287 9934</a>
+      </div>
+      <div class="trust-strip">
+        <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+        <span><strong>4.2</strong> from 19 reviews</span>
+        <span class="dot-sep"></span>
+        <span>Open <strong>24 hours</strong></span>
+        <span class="dot-sep"></span>
+        <span>15a The Nook, Anstey LE7 7AZ</span>
+      </div>
+    </div>
+
+    <div class="hero-figure">
+      <div class="skyline-wrap">
+        <svg viewBox="0 0 480 420" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Illustration of a row of house roofs against a night sky, with one flat roof being sealed by torch flame">
+          <rect x="0" y="0" width="480" height="420" fill="none"/>
+          <polygon points="0,420 0,300 40,300 40,260 100,260 100,300 140,300 140,220 200,180 260,220 260,300 300,300 300,250 360,250 360,300 400,300 400,270 480,270 480,420" fill="#1B2028"/>
+          <polygon points="140,220 200,180 260,220 260,238 200,200 140,238" fill="#2E3A44"/>
+          <rect x="180" y="150" width="14" height="40" fill="#1B2028"/>
+          <rect x="176" y="146" width="22" height="8" fill="#2E3A44"/>
+          <rect x="40" y="260" width="60" height="6" fill="#2E3A44"/>
+          <rect x="300" y="250" width="60" height="6" fill="#2E3A44"/>
+          <line x1="300" y1="250" x2="360" y2="250" stroke="#3A4753" stroke-width="1"/>
+          <line x1="310" y1="250" x2="310" y2="300" stroke="#3A4753" stroke-width="0.5"/>
+          <line x1="330" y1="250" x2="330" y2="300" stroke="#3A4753" stroke-width="0.5"/>
+          <line x1="350" y1="250" x2="350" y2="300" stroke="#3A4753" stroke-width="0.5"/>
+          <g class="flame-glyph">
+            <circle cx="330" cy="244" r="3" fill="#FF6B35"/>
+            <path d="M330 236c-2 4-4 5-4 8a4 4 0 0 0 8 0c0-3-2-4-4-8z" fill="#FF6B35"/>
+            <circle cx="330" cy="246" r="1.4" fill="#FFD9C4"/>
+          </g>
+          <line x1="0" y1="300" x2="480" y2="300" stroke="#0E1116" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">What we do</div>
+        <h2>Every roof, one crew.</h2>
+      </div>
+      <p>From a single loose slate to a full flat-roof replacement, we quote it straight and get up there fast &mdash; no subcontracted surprises.</p>
+    </div>
+
+    <div class="service-grid">
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18h18M4 18V9l8-5 8 5v9"/><path d="M4 9l8 5 8-5"/></svg>
+        <h3>Flat roofing</h3>
+        <p>Torch-on felt, EPDM and GRP fibreglass systems, laid and lapped to shed water properly for decades, not seasons.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21l9-16 9 16H3z"/><path d="M3 21h18"/></svg>
+        <h3>Pitched roofing</h3>
+        <p>Slate and tile installs, re-roofs and ridge work, matched to your street so the repair disappears into the roofline.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v6M9 5l3 3 3-3"/><path d="M5 12l7 7 7-7"/><path d="M5 12a7 7 0 0 1 14 0"/></svg>
+        <h3>Leaks &amp; repairs</h3>
+        <p>Same-week callouts for leaks, storm damage and slipped tiles. We check the timber underneath, not just the surface.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v4H4z"/><path d="M6 8v10a2 2 0 0 0 2 2h2M18 8v6"/><circle cx="18" cy="17" r="3"/></svg>
+        <h3>Guttering &amp; fascias</h3>
+        <p>Clearances, replacements and full uPVC fascia and soffit runs, keeping water away from the walls it doesn't belong on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap stats-grid">
+    <div>
+      <div class="stat-num">4.2<span style="font-size:18px;">/5</span></div>
+      <div class="stat-label">Average rating &middot; 19 reviews</div>
+    </div>
+    <div>
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Callout availability</div>
+    </div>
+    <div>
+      <div class="stat-num">&lt;7</div>
+      <div class="stat-label">Days, typical quote to start</div>
+    </div>
+    <div>
+      <div class="stat-num">LE7</div>
+      <div class="stat-label">Based in Anstey, Leicester</div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">How it works</div>
+        <h2>Quote to finished roof.</h2>
+      </div>
+      <p>The same three steps whether it's a full flat-roof replacement or a single leak.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step">
+        <span class="process-num">01</span>
+        <h3>We come and look</h3>
+        <p>We get up on the roof itself to check the deck and timber underneath, not just glance from a ladder, then give you a straight, itemised quote.</p>
+      </div>
+      <div class="process-step">
+        <span class="process-num">02</span>
+        <h3>We start within the week</h3>
+        <p>Most jobs are on site within seven days of the quote being accepted &mdash; no vague "sometime next month".</p>
+      </div>
+      <div class="process-step">
+        <span class="process-num">03</span>
+        <h3>We finish it properly</h3>
+        <p>Work is completed efficiently and cleared up after, with materials chosen to still be doing their job years later.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">From the roof owners</div>
+        <h2 style="color:var(--mist);">What Anstey says.</h2>
+      </div>
+      <p>19 reviews, 4.2 average &mdash; unedited, from people who've had us on their roof.</p>
+    </div>
+    <div class="t-grid">
+      <div class="t-card">
+        <p class="t-quote lg">"We had a leaking flat roof and they came round quickly, went up to check the wood underneath was sound, and gave us a quote that was very different to another company's. They started within the week &mdash; efficient, friendly, and we're very happy."</p>
+        <div class="t-meta"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Flat roof repair, Anstey</div>
+      </div>
+      <div class="t-card">
+        <p class="t-quote">"Absolutely amazing customer service and workmanship."</p>
+        <div class="t-meta"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Google review</div>
+      </div>
+      <div class="t-card">
+        <p class="t-quote">"Good quality work carried out some years ago on our flat roofs has lasted well."</p>
+        <div class="t-meta"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span> Google review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Get in touch</div>
+        <h2>Talk to us today.</h2>
+      </div>
+      <p>Call any time &mdash; we're open 24 hours &mdash; or send the details below and we'll get back to you to arrange a look at the roof.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-panel">
+        <div class="info-row">
+          <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <h4>Address</h4>
+            <p>15a The Nook, Anstey, Leicester LE7 7AZ</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <div>
+            <h4>Phone</h4>
+            <a href="tel:01162879934">0116 287 9934</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <div>
+            <h4>Hours</h4>
+            <p>Open 24 hours, every day</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l9 4.5v9L12 20l-9-4.5v-9L12 2z"/><path d="M12 22V12M21 6.5L12 12 3 6.5"/></svg>
+          <div>
+            <h4>Rating</h4>
+            <p>4.2 out of 5, from 19 reviews</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-panel on-tint">
+        <div class="form-field">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your name">
+        </div>
+        <div class="form-field">
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" placeholder="Your number">
+        </div>
+        <div class="form-field">
+          <label for="details">What's the job?</label>
+          <textarea id="details" placeholder="Flat roof, pitched roof, leak, guttering..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" type="button" onclick="alert('Thanks — this form is a preview. Wire it up to your email or booking tool to go live.')">Request a callback</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-logo">MODERN ROOFS LTD</div>
+      <div class="fine">15a The Nook, Anstey, Leicester LE7 7AZ &middot; 0116 287 9934</div>
+      <div class="fine">&copy; 2026 Modern Roofs Ltd</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
